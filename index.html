@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ホーム | NPO法人 ペットの絆 - 里親募集中</title>
+    <style>
+        :root {
+            --primary-color: #ff9f43;
+            --bg-color: #f9f9f9;
+        }
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            color: #333;
+        }
+        header {
+            background-color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+        }
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .pet-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        .pet-card:hover {
+            transform: translateY(-5px);
+        }
+        .pet-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .pet-info {
+            padding: 15px;
+            text-align: center;
+        }
+        .pet-info h3 { margin: 10px 0; color: #555; }
+        
+        /* 彈窗樣式 (Login Modal) */
+        #loginModal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(3px);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            width: 320px;
+            border-radius: 15px;
+            position: relative;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+        }
+        .close-btn {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        .login-header { text-align: center; margin-bottom: 25px; }
+        .login-header h2 { font-size: 1.2rem; color: var(--primary-color); }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            display: inline-block;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button.login-submit {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+        .footer { text-align: center; margin-top: 50px; color: #999; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🐾 ペットの絆</h1>
+    <p>新しい家族との出会いをサポートします</p>
+</header>
+
+<div class="container">
+    <div class="pet-card" onclick="openLogin()">
+        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=500&auto=format&fit=crop" alt="Cat">
+        <div class="pet-info"><h3>ミケ (2歳)</h3><p>詳細を見る</p></div>
+    </div>
+    <div class="pet-card" onclick="openLogin()">
+        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=500&auto=format&fit=crop" alt="Dog">
+        <div class="pet-info"><h3>ラッキー (1歳)</h3><p>詳細を見る</p></div>
+    </div>
+    <div class="pet-card" onclick="openLogin()">
+        <img src="https://images.unsplash.com/photo-1573865526739-10659fef78a5?q=80&w=500&auto=format&fit=crop" alt="Cat">
+        <div class="pet-info"><h3>ソラ (3歳)</h3><p>詳細を見る</p></div>
+    </div>
+</div>
+
+<div class="footer">
+    &copy; 2026 NPO法人 ペットの絆. All Rights Reserved.
+</div>
+
+<div id="loginModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeLogin()">&times;</span>
+        <div class="login-header">
+            <h2>ボランティアログイン</h2>
+            <p style="font-size: 0.8rem; color: #666;">管理用アカウントでログインしてください</p>
+        </div>
+        <form onsubmit="handleFakeLogin(event)">
+            <label>ユーザー名</label>
+            <input type="text" placeholder="Username" required>
+            <label>パスワード</label>
+            <input type="password" placeholder="Password" required>
+            <button type="submit" class="login-submit">ログイン</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openLogin() {
+        document.getElementById('loginModal').style.display = "block";
+    }
+    function closeLogin() {
+        document.getElementById('loginModal').style.display = "none";
+    }
+    // 點擊彈窗外部關閉
+    window.onclick = function(event) {
+        let modal = document.getElementById('loginModal');
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+    // 偽裝登錄處理
+    function handleFakeLogin(e) {
+        e.preventDefault();
+        alert("システムエラー：現在メンテナンス中です。(Error code: 503)");
+        closeLogin();
+    }
+</script>
+
+</body>
+</html>
